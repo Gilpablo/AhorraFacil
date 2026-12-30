@@ -1,0 +1,13 @@
+AHORRAFÁCIL — PROTOTIPO INICIAL
+
+USO LOCAL
+1. Descomprime ahorrafacil.zip.
+2. Abre la carpeta ahorrafacil.
+3. Haz doble clic en index.html. Se abrirá en tu navegador.
+4. No requiere instalación ni conexión para utilizar las calculadoras.
+
+ESTADO Y MONETIZACIÓN
+- El prototipo incluye tres calculadoras funcionales y diseño adaptable a móvil.
+- Los bloques publicitarios son solo marcadores: no muestran anuncios ni generan dinero.
+- Para monetizarlo habrá que contratar/configurar dominio y alojamiento, publicar contenido original útil, completar las páginas legales y solicitar aprobación de una red publicitaria o de afiliación.
+- No se garantizan visitas, aprobación ni ingresos. No inviertas dinero en publicidad o servicios de pago hasta validar que hay interés.

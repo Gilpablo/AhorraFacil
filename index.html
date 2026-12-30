@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculadoras gratuitas para organizar tu presupuesto, calcular el gasto de gasolina y planificar objetivos de ahorro.">
+<title>AhorraFácil — Calculadoras gratuitas</title>
+<style>
+:root{--green:#176b57;--dark:#172033;--muted:#667085;--line:#e6eaf0;--bg:#f5f7f8;--soft:#eaf5f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font:16px/1.5 system-ui,Segoe UI,Arial}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav,main,.foot{max-width:1080px;margin:auto;padding-left:22px;padding-right:22px}.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:23px;font-weight:850;color:var(--green)}.logo span{color:var(--dark)}
+main{padding-top:32px;padding-bottom:60px}.hero{background:linear-gradient(120deg,#123f36,#1c8066);color:#fff;border-radius:22px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-1px;margin:0 0 12px}.hero p{color:#e0f0eb;max-width:620px;margin:0}.symbol{font-size:80px;font-weight:800;opacity:.8}.tag{display:inline-block;background:#d9f3e8;color:#155b49;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:800;margin-bottom:14px}
+h2{font-size:25px;margin:34px 0 5px}.sub{color:var(--muted);margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin:0 0 7px}.card p{color:var(--muted);font-size:14px;margin:0}.btn{border:0;background:var(--green);color:white;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;margin-top:15px}.btn:hover{background:#105342}.tool{display:none;margin-top:20px}.tool.active{display:block}.tool h3{margin:0 0 4px;font-size:22px}.hint{color:var(--muted);margin:0 0 18px;font-size:14px}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}input{width:100%;padding:12px;border:1px solid #cfd5dd;border-radius:9px;font:inherit}.result{display:none;margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);border:1px solid #c9e5d8}.result strong{display:block;font-size:28px;color:#155b49}.small{font-size:12px;color:var(--muted);margin-top:10px}.ad{margin:25px 0;padding:17px;border:1px dashed #c3cbd3;border-radius:12px;text-align:center;color:#8a94a3;background:#fff;font-size:12px}.note{font-size:12px;color:var(--muted);margin-top:22px}footer{background:#fff;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:27px}.symbol{display:none}.fields{grid-template-columns:1fr}.nav small{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Ahorra<span>Fácil</span></div><small>Herramientas gratuitas para tu economía</small></div></header>
+<main>
+<section class="hero"><div><span class="tag">GRATUITO · SIN REGISTRO</span><h1>Entiende tus gastos.<br>Planifica tu ahorro.</h1><p>Calculadoras sencillas para organizar tu presupuesto familiar, conocer el coste de tu coche y poner objetivos de ahorro realistas.</p></div><div class="symbol">€</div></section>
+<h2>Elige tu calculadora</h2><p class="sub">Tus datos se calculan en este dispositivo; no se envían a ningún servidor.</p>
+<section class="grid">
+<article class="card"><h3>🚗 ¿Cuánto cuesta tu coche?</h3><p>Estima el gasto mensual y anual en combustible según tus kilómetros.</p><button class="btn" onclick="showTool('car')">Abrir calculadora</button></article>
+<article class="card"><h3>🏠 Presupuesto familiar</h3><p>Resta tus gastos mensuales de tus ingresos y descubre tu saldo.</p><button class="btn" onclick="showTool('budget')">Abrir calculadora</button></article>
+<article class="card"><h3>🎯 Objetivo de ahorro</h3><p>Calcula cuánto tendrías que ahorrar al mes para llegar a una meta.</p><button class="btn" onclick="showTool('saving')">Abrir calculadora</button></article>
+</section>
+<div class="ad">ESPACIO PUBLICITARIO — marcador de posición; todavía no muestra anuncios ni genera ingresos.</div>
+<section id="car" class="tool"><h3>Calculadora de combustible</h3><p class="hint">Introduce tus kilómetros, consumo medio y precio por litro.</p><div class="fields">
+<div><label for="km">Kilómetros al mes</label><input id="km" type="number" min="0" value="1000"></div>
+<div><label for="cons">Consumo (litros / 100 km)</label><input id="cons" type="number" min="0" step=".1" value="7"></div>
+<div><label for="fuel">Precio por litro (€)</label><input id="fuel" type="number" min="0" step=".01" value="1.55"></div>
+</div><button class="btn" onclick="calcCar()">Calcular</button><div id="carResult" class="result"></div></section>
+<section id="budget" class="tool"><h3>Presupuesto familiar mensual</h3><p class="hint">Rellena las cantidades aproximadas de un mes.</p><div class="fields">
+<div><label for="income">Ingresos totales (€)</label><input id="income" type="number" min="0" value="2000"></div>
+<div><label for="home">Alquiler o hipoteca (€)</label><input id="home" type="number" min="0" value="650"></div>
+<div><label for="food">Alimentación (€)</label><input id="food" type="number" min="0" value="400"></div>
+<div><label for="bills">Luz, agua, gas e internet (€)</label><input id="bills" type="number" min="0" value="220"></div>
+<div><label for="transport">Transporte (€)</label><input id="transport" type="number" min="0" value="150"></div>
+<div><label for="other">Otros gastos (€)</label><input id="other" type="number" min="0" value="200"></div>
+</div><button class="btn" onclick="calcBudget()">Calcular mi saldo</button><div id="budgetResult" class="result"></div></section>
+<section id="saving" class="tool"><h3>Objetivo de ahorro</h3><p class="hint">Indica tu meta, el plazo y cuánto tienes guardado ya.</p><div class="fields">
+<div><label for="goal">Cantidad objetivo (€)</label><input id="goal" type="number" min="0" value="1200"></div>
+<div><label for="months">Plazo (meses)</label><input id="months" type="number" min="1" value="12"></div>
+<div><label for="saved">Ahorro actual (€)</label><input id="saved" type="number" min="0" value="0"></div>
+</div><button class="btn" onclick="calcSaving()">Calcular cuota mensual</button><div id="savingResult" class="result"></div></section>
+<h2>Hábitos sencillos para controlar los gastos</h2><section class="grid">
+<article class="card"><h3>Registra los gastos pequeños</h3><p>Los cafés, compras rápidas y suscripciones pueden sumar bastante al final del mes.</p></article>
+<article class="card"><h3>Separa lo fijo de lo variable</h3><p>Identifica qué pagos son inevitables y cuáles puedes ajustar sin perjudicar necesidades básicas.</p></article>
+<article class="card"><h3>Revisa el presupuesto</h3><p>Una revisión mensual ayuda a detectar subidas de facturas y gastos olvidados.</p></article>
+</section>
+<p class="note">AhorraFácil ofrece cálculos orientativos y contenido educativo; no presta asesoramiento financiero, fiscal ni legal. Prototipo inicial: antes de publicarlo comercialmente habrá que completar aviso legal, privacidad, contacto y política de cookies según corresponda.</p>
+</main>
+<footer><div class="foot"><span>© 2026 AhorraFácil · Prototipo inicial</span><span>Contacto y páginas legales: pendientes de configurar</span></div></footer>
+<script>
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const euro=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+function showTool(id){document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));const el=document.getElementById(id);el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'start'});}
+function showResult(id,html){const el=document.getElementById(id);el.innerHTML=html;el.style.display='block';}
+function calcCar(){const monthly=num('km')*num('cons')/100*num('fuel');showResult('carResult',`Gasto mensual estimado<strong>${euro(monthly)}</strong>Gasto anual estimado: <b>${euro(monthly*12)}</b><p class="small">Solo incluye combustible; no contempla seguro, mantenimiento, impuestos ni depreciación.</p>`);}
+function calcBudget(){const income=num('income');const expenses=['home','food','bills','transport','other'].reduce((a,id)=>a+num(id),0);const balance=income-expenses;showResult('budgetResult',`Saldo mensual estimado<strong>${euro(balance)}</strong>Gastos indicados: <b>${euro(expenses)}</b><p class="small">${balance>=0?'Este sería el dinero restante según los importes introducidos.':'Tus gastos superan tus ingresos en '+euro(-balance)+'.'}</p>`);}
+function calcSaving(){const goal=num('goal'),saved=num('saved'),months=Math.max(1,num('months'));const monthly=Math.max(0,(goal-saved)/months);showResult('savingResult',`Ahorro mensual necesario<strong>${euro(monthly)}</strong>Para alcanzar ${euro(goal)} en ${months} meses, contando ${euro(saved)} de ahorro actual.`);}
+</script>
+</body></html>
